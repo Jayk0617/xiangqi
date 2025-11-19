@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小学生象棋游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="game-title">卡通象棋</h1>
+        
+        <div class="game-info">
+            <div class="player-turn">当前回合: <span id="current-player">红方</span></div>
+            <button id="restart-btn" class="btn restart-btn">重新开始</button>
+        </div>
+        
+        <div class="chessboard-container">
+            <div id="chessboard" class="chessboard">
+                <!-- 棋盘格子将由JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <div class="game-instructions">
+            <h2>游戏规则</h2>
+            <ul>
+                <li>这是一个简化版的象棋游戏，适合小学生玩耍</li>
+                <li>红方先动，双方轮流移动棋子</li>
+                <li>点击一个棋子，然后点击目标位置来移动</li>
+                <li>吃掉对方的将/帅即可获胜！</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div id="game-over" class="game-over-modal">
+        <div class="modal-content">
+            <h2 id="winner-text">红方获胜！</h2>
+            <button id="play-again-btn" class="btn play-again-btn">再玩一次</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

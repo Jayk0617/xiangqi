@@ -1,0 +1,15 @@
+{
+  "name": "cartoon-chess-for-kids",
+  "version": "1.0.0",
+  "description": "适合小学生玩的网页版卡通象棋游戏",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "deploy": "echo '部署说明：这个项目是纯静态网页，可以直接部署到任何静态网站托管服务上，如GitHub Pages、Vercel、Netlify、腾讯云EdgeOne等。'",
+    "deploy:edgeone": "echo 'EdgeOne部署说明：请参考README.md中的EdgeOne部署指南，使用edge.json配置文件进行部署。'"
+  },
+  "keywords": ["chess", "kids", "game", "cartoon", "education"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {}
+}

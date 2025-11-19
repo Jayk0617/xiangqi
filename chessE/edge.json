@@ -1,0 +1,55 @@
+{
+  "name": "cartoon-chess-for-kids",
+  "version": "1.0.0",
+  "description": "适合小学生玩的网页版卡通象棋游戏",
+  "build": {
+    "command": "echo '静态项目，无需构建'",
+    "publishDir": "."
+  },
+  "routes": [
+    {
+      "source": "/",
+      "destination": "/index.html",
+      "cache": {
+        "ttl": 3600,
+        "bypassCache": false
+      }
+    },
+    {
+      "source": "/*.css",
+      "destination": "{{file}}",
+      "cache": {
+        "ttl": 86400,
+        "bypassCache": false
+      }
+    },
+    {
+      "source": "/*.js",
+      "destination": "{{file}}",
+      "cache": {
+        "ttl": 86400,
+        "bypassCache": false
+      }
+    }
+  ],
+  "redirects": [],
+  "headers": [
+    {
+      "source": "**",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ]
+}

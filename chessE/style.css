@@ -1,0 +1,273 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', '微软雅黑', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 1000px;
+    width: 100%;
+}
+
+.game-title {
+    text-align: center;
+    color: #ff6b6b;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0px #ffd166;
+    font-weight: bold;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+}
+
+.player-turn {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+#current-player {
+    color: #e74c3c;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.restart-btn {
+    background-color: #3498db;
+    color: white;
+}
+
+.restart-btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+.chessboard-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.chessboard {
+    display: grid;
+    grid-template-columns: repeat(9, 60px);
+    grid-template-rows: repeat(10, 60px);
+    gap: 1px;
+    background-color: #8b4513;
+    border: 10px solid #8b4513;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: #deb887;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cell:hover {
+    background-color: #e6c49d;
+}
+
+.cell.black {
+    background-color: #cd5c5c;
+}
+
+.cell.black:hover {
+    background-color: #da7070;
+}
+
+.cell.selected {
+    background-color: #ffd700 !important;
+}
+
+.cell.valid-move::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: rgba(255, 215, 0, 0.5);
+    position: absolute;
+}
+
+.piece {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.piece:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.piece.red {
+    background-color: #ff6b6b;
+    color: white;
+    border: 3px solid #ff8e8e;
+}
+
+.piece.black {
+    background-color: #4ecdc4;
+    color: white;
+    border: 3px solid #7fd8d1;
+}
+
+.game-instructions {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.game-instructions h2 {
+    color: #4ecdc4;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.game-instructions ul {
+    list-style-position: inside;
+    color: #555;
+    line-height: 1.6;
+}
+
+.game-instructions li {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.game-over-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: modal-appear 0.3s ease;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-content h2 {
+    color: #ff6b6b;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.play-again-btn {
+    background-color: #4ecdc4;
+    color: white;
+    font-size: 1.2rem;
+    padding: 15px 30px;
+}
+
+.play-again-btn:hover {
+    background-color: #45b7aa;
+    transform: translateY(-2px);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .chessboard {
+        grid-template-columns: repeat(9, 40px);
+        grid-template-rows: repeat(10, 40px);
+    }
+    
+    .cell {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .piece {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+    
+    .game-title {
+        font-size: 2rem;
+    }
+}
+
+/* 楚河汉界样式 */
+.river {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.river-text {
+    font-size: 1.5rem;
+    color: #8b4513;
+    font-weight: bold;
+    opacity: 0.7;
+}
